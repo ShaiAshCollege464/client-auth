@@ -49,7 +49,7 @@ function App() {
 
     return (
         <>
-            <ImageChallenge onToken={checkRecaptcha} />
+            {/*<ImageChallenge onToken={checkRecaptcha} />*/}
             {
                 activeCategory
             }
