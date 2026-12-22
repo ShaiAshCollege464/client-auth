@@ -4,7 +4,7 @@ import {useEffect, useState} from "react";
 import ImageChallenge from "./ImageChallenge.jsx";
 
 async function checkRecaptcha(token) {
-    const response = await axios.post("http://localhost:8989/check", new URLSearchParams({token}));
+    const response = await axios.post("http://localhost:9002/check", new URLSearchParams({token}));
     console.log("Server response:", response.data);
 }
 //https://shaitest-production-3066.up.railway.app/send-sms?token=fdklbnf;kahnfdk;ahdh&phoneNumber=&message=
