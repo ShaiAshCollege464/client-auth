@@ -12,6 +12,10 @@ function App() {
     const [products, setProducts] = useState([]);
     const [categories, setCategories] = useState([]);
     const [activeCategory, setActiveCategory] = useState(0);
+    const [foundPassword, setFoundPassword] = useState(0);
+    const [buttonClicked, setButtonClicked] = useState(false);
+    const [username, setUsername] = useState("");
+    const [password, setPassword] = useState("");
 
     useEffect(() => {
         getAllCategories();
@@ -33,6 +37,21 @@ function App() {
             })
     }
 
+    const tryLogin = async () => {
+        for (let i = 0; i < 10000; i++) {
+            try {
+                const response = await axios.get(`http://localhost:9002/login?username=shai@gmail.com&password=${i}`);
+                if (response.data === true) {
+                    setFoundPassword(i);
+                    break; // עוצר את הלולאה ברגע שנמצאה הסיסמה
+                }
+            } catch (error) {
+                console.error("Request failed:", error);
+            }
+        }
+    };
+
+
     const getAllProducts = () => {
         axios.get("http://localhost:9002/products")
             .then(response => {
@@ -43,48 +62,38 @@ function App() {
     const getAllCategories = () => {
         axios.get("http://localhost:9002/categories")
             .then(response => {
+                debugger
                 setCategories(response.data)
             })
     }
 
+    const login = () => {
+        axios.get("http://localhost:9002/login?username=" + username + "&password=" + password
+         + "&token=" + "111425");
+    }
+
     return (
         <>
-            {/*<ImageChallenge onToken={checkRecaptcha} />*/}
+            <input placeholder={"Enter username: "} value={username} onChange={(event) => {
+                setUsername(event.target.value)
+            }}/>
+            <input placeholder={"Enter password: "} value={password} onChange={(event) => {
+                setPassword(event.target.value)
+            }}/>
+
+            <button onClick={() => {
+                setButtonClicked(true)
+            }}>
+                Login
+            </button>
+            {
+                buttonClicked &&
+                <ImageChallenge onToken={checkRecaptcha} />
+            }
             {
                 activeCategory
             }
-            Products: {products.length}
-            {
-                products.map(item => {
-                    return (
-                        <div>
-                            <span>{item.name}</span>
-                        </div>
-                    )
-                })
-            }
-            Categories: {categories.length}
-            <button onClick={() => {
-                setActiveCategory(0)
-            }}>
-                All Categories
-            </button>
-            {
-                categories.map(item => {
 
-                    return (
-                        <div>
-                            <button  style={{
-                                fontWeight: item.id === activeCategory ? "bold" : "regular",
-                            }} onClick={() => {
-                                setActiveCategory(item.id)
-                            }}>
-                                {item.name}
-                            </button>
-                        </div>
-                    )
-                })
-            }
         </>
     )
 }
